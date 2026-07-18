@@ -20,7 +20,7 @@ export interface Category {
   id: string
   name: string
   slug: string
-  image?: string
+  image_url?: string
   productCount: number
 }
 
@@ -78,12 +78,23 @@ export interface PaginatedResponse<T> {
   totalPages: number
 }
 
+export interface Banner {
+  id: number
+  title: string
+  subtitle: string | null
+  image_url: string
+  mobile_image_url: string | null
+  button_text: string | null
+  button_url: string | null
+  order: number
+  is_active: boolean
+  starts_at: string
+  ends_at: string
+}
+
 export interface ProductFilters {
   search?: string
-  category?: string
-  minPrice?: number
-  maxPrice?: number
-  sort?: 'price-asc' | 'price-desc' | 'newest' | 'rating'
-  page?: number
-  pageSize?: number
+  category_id?: string
+  is_active?: boolean
+  per_page?: number
 }

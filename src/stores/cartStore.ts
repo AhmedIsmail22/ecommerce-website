@@ -48,7 +48,7 @@ export const useCartStore = create<CartState>()(
       clearCart: () => set({ items: [] }),
       getTotal: () =>
         get().items.reduce(
-          (total, item) => total + item.product.price * item.quantity,
+          (total, item) => total + item.product.base_price * item.quantity,
           0
         ),
       getItemCount: () =>

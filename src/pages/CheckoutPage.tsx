@@ -207,7 +207,7 @@ export default function CheckoutPage() {
                   <p className="text-xs text-text-muted">{t('checkout.qty', { count: item.quantity })}</p>
                 </div>
                 <span className="text-sm font-medium text-dark">
-                  ${(item.product.price * item.quantity).toFixed(2)}
+                  ${(item.product.base_price * item.quantity).toFixed(2)}
                 </span>
               </div>
             ))}

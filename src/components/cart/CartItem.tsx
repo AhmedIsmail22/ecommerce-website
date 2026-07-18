@@ -18,7 +18,7 @@ export default function CartItem({
   return (
     <div className="flex gap-4 rounded-xl border border-border bg-white p-4">
       <Link
-        to={`/products/${product.slug}`}
+        to={`/products/${product.id}`}
         className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-lg bg-light"
       >
         <img
@@ -31,7 +31,7 @@ export default function CartItem({
         <div className="flex items-start justify-between">
           <div>
             <Link
-              to={`/products/${product.slug}`}
+              to={`/products/${product.id}`}
               className="text-sm font-medium text-text hover:text-primary"
             >
               {product.name}
@@ -68,7 +68,7 @@ export default function CartItem({
             </button>
           </div>
           <span className="text-sm font-semibold text-dark">
-            ${(product.price * quantity).toFixed(2)}
+            ${(product.base_price * quantity).toFixed(2)}
           </span>
         </div>
       </div>

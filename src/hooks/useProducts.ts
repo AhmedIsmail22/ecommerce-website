@@ -8,12 +8,9 @@ export function useProducts(filters: ProductFilters = {}) {
     queryFn: async () => {
       const params = new URLSearchParams()
       if (filters.search) params.set('search', filters.search)
-      if (filters.category) params.set('category', filters.category)
-      if (filters.minPrice) params.set('minPrice', String(filters.minPrice))
-      if (filters.maxPrice) params.set('maxPrice', String(filters.maxPrice))
-      if (filters.sort) params.set('sort', filters.sort)
-      if (filters.page) params.set('page', String(filters.page))
-      if (filters.pageSize) params.set('pageSize', String(filters.pageSize))
+      if (filters.category_id) params.set('category_id', filters.category_id)
+      if (filters.is_active !== undefined) params.set('is_active', String(filters.is_active))
+      if (filters.per_page) params.set('per_page', String(filters.per_page))
 
       const { data } = await api.get<PaginatedResponse<Product>>(
         `/products?${params.toString()}`

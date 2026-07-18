@@ -27,7 +27,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
       </Link>
       <div className="p-4">
-        <Link to={`/products/${product.slug}`}>
+        <Link to={`/products/${product.id}`}>
           <h3 className="text-sm font-medium text-text line-clamp-1 hover:text-primary">
             {product.name}
           </h3>
@@ -35,11 +35,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         <p className="mt-1 text-xs text-text-muted">{product.category?.name}</p>
         <div className="mt-2 flex items-center gap-2">
           <span className="text-sm font-semibold text-dark">
-            ${product?.price?.toFixed(2)}
+            ${product.base_price}
           </span>
           {product.compareAtPrice && (
             <span className="text-xs text-text-muted line-through">
-              ${product.compareAtPrice.toFixed(2)}
+              ${product.compareAtPrice}
             </span>
           )}
         </div>

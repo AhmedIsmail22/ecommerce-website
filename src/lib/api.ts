@@ -1,8 +1,10 @@
 import axios from 'axios'
 import { useAuthStore } from '@/stores/authStore'
+import i18n from '@/lib/i18n'
 
 function getStoredToken(): string | null {
   const state = useAuthStore.getState().token
+  
   if (state) return state
 
   try {
@@ -19,7 +21,6 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': `Bearer ${getStoredToken()}`,
   },
 })
 
@@ -28,6 +29,7 @@ api.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
+  config.headers['Accept-Language'] = i18n.language?.startsWith('ar') ? 'ar' : 'en'
   return config
 })
 

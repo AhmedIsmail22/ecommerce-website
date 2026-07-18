@@ -113,6 +113,7 @@
     "notFound": "Product not found."
   },
   "common": {
+    "appName": "Maher Home Essentials",
     "loading": "Loading...",
     "error": "Something went wrong",
     "retry": "Try Again",

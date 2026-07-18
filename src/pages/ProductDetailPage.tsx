@@ -32,7 +32,7 @@ export default function ProductDetailPage() {
     product.compareAtPrice && product.compareAtPrice > product.base_price
   const discountPercent = hasDiscount
     ? Math.round(
-        ((product.compareAtPrice! - product.price) / product.compareAtPrice!) *
+        ((product.compareAtPrice! - product.base_price) / product.compareAtPrice!) *
           100
       )
     : 0
@@ -57,7 +57,7 @@ export default function ProductDetailPage() {
           {/* تأمين شرط الطول الـ length لتفادي أي خطأ */}
           {productImages.length > 1 && (
             <div className="mt-4 grid grid-cols-4 gap-2">
-              {productImages.map((img, i) => (
+              {productImages.map((img: string, i: number) => (
                 <button
                   key={i}
                   onClick={() => setSelectedImage(i)}
@@ -180,7 +180,7 @@ export default function ProductDetailPage() {
 
           {product.tags?.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-2">
-              {product.tags.map((tag) => (
+              {product.tags.map((tag: string) => (
                 <span
                   key={tag}
                   className="rounded-full bg-light px-3 py-1 text-xs text-text-muted"
