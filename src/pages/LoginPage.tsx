@@ -3,21 +3,29 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
+import { useTranslation } from 'react-i18next'
 import api from '@/lib/api'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
 import type { User } from '@/types'
+import {useTitle} from '@/hooks/useTitle';
 
-const loginSchema = z.object({
-  email: z.string().email('Please enter a valid email'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-})
-
-type LoginFormData = z.infer<typeof loginSchema>
 
 export default function LoginPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const login = useAuthStore((s) => s.login)
+
+  
+  useTitle(t('auth.login') || 'تسجيل الدخول');
+
+  const loginSchema = z.object({
+    email: z.string().email(t('auth.email')),
+    password: z.string().min(6, t('auth.password')),
+  })
+
+  type LoginFormData = z.infer<typeof loginSchema>
+
   const {
     register,
     handleSubmit,
@@ -34,7 +42,7 @@ export default function LoginPage() {
       login(result.user as User, result.token)
       navigate('/')
     } catch (err: any) {
-      const message = err.response?.data?.message || 'Something went wrong. Please try again.'
+      const message = err.response?.data?.message || t('common.error')
       setError('root', { message })
     }
   }
@@ -43,10 +51,10 @@ export default function LoginPage() {
     <div className="mx-auto max-w-md px-4 py-20">
       <div className="rounded-xl border border-border bg-white p-8 shadow-sm">
         <h1 className="text-center text-2xl font-bold text-dark">
-          Welcome Back
+          {t('auth.loginTitle')}
         </h1>
         <p className="mt-2 text-center text-sm text-text-muted">
-          Sign in to your account
+          {t('auth.loginSubtitle')}
         </p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4">
@@ -56,28 +64,28 @@ export default function LoginPage() {
             </div>
           )}
           <Input
-            label="Email"
+            label={t('auth.email')}
             type="email"
-            placeholder="you@example.com"
+            placeholder={t('auth.emailPlaceholder')}
             error={errors.email?.message}
             {...register('email')}
           />
           <Input
-            label="Password"
+            label={t('auth.password')}
             type="password"
-            placeholder="Enter your password"
+            placeholder={t('auth.passwordPlaceholder')}
             error={errors.password?.message}
             {...register('password')}
           />
           <Button type="submit" className="w-full" loading={isSubmitting}>
-            Sign In
+            {t('auth.loginButton')}
           </Button>
         </form>
 
         <p className="mt-6 text-center text-sm text-text-muted">
-          Don&apos;t have an account?{' '}
+          {t('auth.noAccount')}{' '}
           <Link to="/register" className="font-medium text-primary hover:text-vibrant">
-            Sign Up
+            {t('auth.signUp')}
           </Link>
         </p>
       </div>

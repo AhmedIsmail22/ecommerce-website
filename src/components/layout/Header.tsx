@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useCartStore } from '@/stores/cartStore'
 import { useAuthStore } from '@/stores/authStore'
+import { useTranslation } from 'react-i18next'
 import { useState, useEffect, useRef } from 'react'
 import LanguageSwitcher from '@/components/common/LanguageSwitcher'
 
 export default function Header() {
+  const { t } = useTranslation()
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const itemCount = useCartStore((s) => s.getItemCount())
@@ -37,19 +39,19 @@ export default function Header() {
             to="/products"
             className="text-sm font-medium text-text-muted transition-colors hover:text-text"
           >
-            Shop
+            {t('nav.shop')}
           </Link>
           <Link
             to="/products?sort=newest"
             className="text-sm font-medium text-text-muted transition-colors hover:text-text"
           >
-            New Arrivals
+            {t('nav.newArrivals')}
           </Link>
           <Link
             to="/products?sort=rating"
             className="text-sm font-medium text-text-muted transition-colors hover:text-text"
           >
-            Best Sellers
+            {t('nav.bestSellers')}
           </Link>
         </nav>
 
@@ -59,7 +61,7 @@ export default function Header() {
           <Link
             to="/wishlist"
             className="text-text-muted transition-colors hover:text-text"
-            aria-label="Wishlist"
+            aria-label={t('nav.wishlist')}
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
@@ -69,7 +71,7 @@ export default function Header() {
           <Link
             to="/cart"
             className="relative text-text-muted transition-colors hover:text-text"
-            aria-label="Cart"
+            aria-label={t('nav.cart')}
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
@@ -95,14 +97,14 @@ export default function Header() {
               {userMenuOpen && (
                 <div className="absolute right-0 top-full mt-2 w-48 rounded-lg border border-border bg-white py-1 shadow-lg">
                   <Link to="/account" className="block px-4 py-2 text-sm text-text-muted hover:bg-light" onClick={() => setUserMenuOpen(false)}>
-                    My Account
+                    {t('nav.myAccount')}
                   </Link>
                   <Link to="/orders" className="block px-4 py-2 text-sm text-text-muted hover:bg-light" onClick={() => setUserMenuOpen(false)}>
-                    Orders
+                    {t('nav.orders')}
                   </Link>
                   <hr className="my-1 border-border" />
                   <button onClick={() => { logout(); setUserMenuOpen(false) }} className="block w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-light">
-                    Sign Out
+                    {t('nav.signOut')}
                   </button>
                 </div>
               )}
@@ -112,7 +114,7 @@ export default function Header() {
               to="/login"
               className="rounded-lg bg-dark px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-dark/80"
             >
-              Sign In
+              {t('nav.signIn')}
             </Link>
           )}
 
@@ -136,21 +138,21 @@ export default function Header() {
               className="text-sm font-medium text-text-muted transition-colors hover:text-text"
               onClick={() => setMobileNavOpen(false)}
             >
-              Shop
+              {t('nav.shop')}
             </Link>
             <Link
               to="/products?sort=newest"
               className="text-sm font-medium text-text-muted transition-colors hover:text-text"
               onClick={() => setMobileNavOpen(false)}
             >
-              New Arrivals
+              {t('nav.newArrivals')}
             </Link>
             <Link
               to="/products?sort=rating"
               className="text-sm font-medium text-text-muted transition-colors hover:text-text"
               onClick={() => setMobileNavOpen(false)}
             >
-              Best Sellers
+              {t('nav.bestSellers')}
             </Link>
           </div>
         </nav>

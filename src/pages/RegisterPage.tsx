@@ -3,29 +3,32 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/stores/authStore'
+import { useTranslation } from 'react-i18next'
 import api from '@/lib/api'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
 import type { User } from '@/types'
 
-const registerSchema = z
-  .object({
-    firstName: z.string().min(1, 'First name is required'),
-    lastName: z.string().min(1, 'Last name is required'),
-    email: z.string().email('Please enter a valid email'),
-    password: z.string().min(6, 'Password must be at least 6 characters'),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
-  })
-
-type RegisterFormData = z.infer<typeof registerSchema>
-
 export default function RegisterPage() {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const login = useAuthStore((s) => s.login)
+
+  const registerSchema = z
+    .object({
+      firstName: z.string().min(1, t('auth.firstName')),
+      lastName: z.string().min(1, t('auth.lastName')),
+      email: z.string().email(t('auth.email')),
+      password: z.string().min(6, t('auth.password')),
+      confirmPassword: z.string(),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: t('auth.confirmPassword'),
+      path: ['confirmPassword'],
+    })
+
+  type RegisterFormData = z.infer<typeof registerSchema>
+
   const {
     register,
     handleSubmit,
@@ -43,7 +46,7 @@ export default function RegisterPage() {
       login(result.user as User, result.token)
       navigate('/')
     } catch (err: any) {
-      const message = err.response?.data?.message || 'Something went wrong. Please try again.'
+      const message = err.response?.data?.message || t('common.error')
       setError('root', { message })
     }
   }
@@ -52,10 +55,10 @@ export default function RegisterPage() {
     <div className="mx-auto max-w-md px-4 py-20">
       <div className="rounded-xl border border-border bg-white p-8 shadow-sm">
         <h1 className="text-center text-2xl font-bold text-dark">
-          Create Account
+          {t('auth.registerTitle')}
         </h1>
         <p className="mt-2 text-center text-sm text-text-muted">
-          Join us and start shopping
+          {t('auth.registerSubtitle')}
         </p>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4">
@@ -66,48 +69,48 @@ export default function RegisterPage() {
           )}
           <div className="grid grid-cols-2 gap-3">
             <Input
-              label="First Name"
-              placeholder="John"
+              label={t('auth.firstName')}
+              placeholder={t('auth.firstNamePlaceholder')}
               error={errors.firstName?.message}
               {...register('firstName')}
             />
             <Input
-              label="Last Name"
-              placeholder="Doe"
+              label={t('auth.lastName')}
+              placeholder={t('auth.lastNamePlaceholder')}
               error={errors.lastName?.message}
               {...register('lastName')}
             />
           </div>
           <Input
-            label="Email"
+            label={t('auth.email')}
             type="email"
-            placeholder="you@example.com"
+            placeholder={t('auth.emailPlaceholder')}
             error={errors.email?.message}
             {...register('email')}
           />
           <Input
-            label="Password"
+            label={t('auth.password')}
             type="password"
-            placeholder="Min. 6 characters"
+            placeholder={t('auth.passwordMinPlaceholder')}
             error={errors.password?.message}
             {...register('password')}
           />
           <Input
-            label="Confirm Password"
+            label={t('auth.confirmPassword')}
             type="password"
-            placeholder="Re-enter password"
+            placeholder={t('auth.confirmPasswordPlaceholder')}
             error={errors.confirmPassword?.message}
             {...register('confirmPassword')}
           />
           <Button type="submit" className="w-full" loading={isSubmitting}>
-            Create Account
+            {t('auth.registerButton')}
           </Button>
         </form>
 
         <p className="mt-6 text-center text-sm text-text-muted">
-          Already have an account?{' '}
+          {t('auth.hasAccount')}{' '}
           <Link to="/login" className="font-medium text-primary hover:text-vibrant">
-            Sign In
+            {t('auth.signIn')}
           </Link>
         </p>
       </div>

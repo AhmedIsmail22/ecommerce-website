@@ -25,17 +25,92 @@
     "noAccount": "Don't have an account?",
     "hasAccount": "Already have an account?",
     "signUp": "Sign Up",
-    "signIn": "Sign In",
     "loginButton": "Sign In",
-    "registerButton": "Create Account"
+    "registerButton": "Create Account",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "Enter your password",
+    "firstNamePlaceholder": "John",
+    "lastNamePlaceholder": "Doe",
+    "confirmPasswordPlaceholder": "Re-enter password",
+    "passwordMinPlaceholder": "Min. 6 characters"
   },
   "cart": {
     "title": "Shopping Cart",
     "empty": "Your cart is empty",
+    "emptySubtitle": "Looks like you haven't added anything yet.",
     "subtotal": "Subtotal",
     "checkout": "Proceed to Checkout",
     "remove": "Remove",
-    "continueShopping": "Continue Shopping"
+    "removeItem": "Remove item",
+    "continueShopping": "Start Shopping",
+    "clearCart": "Clear Cart",
+    "freeShippingPrompt": "Add ${{amount}} more for free shipping!"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "empty": "Your wishlist is empty",
+    "emptySubtitle": "Save items you love for later.",
+    "discoverProducts": "Discover Products"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "contact": "Contact",
+    "shippingAddress": "Shipping Address",
+    "payment": "Payment",
+    "cardNumber": "Card Number",
+    "cardNumberPlaceholder": "1234 5678 9012 3456",
+    "expiry": "Expiry",
+    "expiryPlaceholder": "MM/YY",
+    "cvc": "CVC",
+    "cvcPlaceholder": "123",
+    "address": "Address",
+    "city": "City",
+    "state": "State",
+    "zipCode": "Zip Code",
+    "orderSummary": "Order Summary",
+    "placeOrder": "Place Order - ${{total}}",
+    "orderPlaced": "Order Placed!",
+    "orderPlacedMessage": "Thank you for your purchase. We'll send you a confirmation email shortly.",
+    "continueShopping": "Continue Shopping",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "tax": "Tax",
+    "total": "Total",
+    "qty": "Qty: {{count}}"
+  },
+  "home": {
+    "heroTitle1": "Discover Your",
+    "heroTitle2": "Perfect Style",
+    "heroDescription": "Curated collections of premium products designed for the modern lifestyle. Quality meets elegance.",
+    "shopNow": "Shop Now",
+    "newArrivals": "New Arrivals",
+    "shopByCategory": "Shop by Category",
+    "productsCount": "{{count}} products",
+    "viewAll": "View All",
+    "freeShipping": "Free Shipping on Orders Over $100",
+    "freeShippingSub": "Plus easy returns and 24/7 customer support"
+  },
+  "products": {
+    "allProducts": "All Products",
+    "categories": "Categories",
+    "all": "All",
+    "noProducts": "No products found.",
+    "sortBy": "Sort by",
+    "sortNewest": "Newest",
+    "sortPriceLow": "Price: Low to High",
+    "sortPriceHigh": "Price: High to Low",
+    "sortTopRated": "Top Rated",
+    "searchPlaceholder": "Search products...",
+    "minPricePlaceholder": "Min price",
+    "maxPricePlaceholder": "Max price"
+  },
+  "product": {
+    "reviews": "({{count}} reviews)",
+    "inStock": "In Stock ({{count}} available)",
+    "outOfStock": "Out of Stock",
+    "addToCart": "Add to Cart",
+    "notFound": "Product not found."
   },
   "common": {
     "loading": "Loading...",
@@ -46,6 +121,22 @@
     "delete": "Delete",
     "edit": "Edit",
     "search": "Search",
-    "noResults": "No results found"
+    "noResults": "No results found",
+    "backToHome": "Back to Home",
+    "pageNotFound": "The page you're looking for doesn't exist."
+  },
+  "footer": {
+    "shop": "Shop",
+    "allProducts": "All Products",
+    "sale": "Sale",
+    "account": "Account",
+    "register": "Register",
+    "help": "Help",
+    "faq": "FAQ",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "contactUs": "Contact Us",
+    "followUs": "Follow Us",
+    "copyright": "© {{year}} Luxe. All rights reserved."
   }
 }

@@ -3,27 +3,14 @@ import { useAuthStore } from '@/stores/authStore'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { useTranslation } from 'react-i18next'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 
-const checkoutSchema = z.object({
-  email: z.string().email('Please enter a valid email'),
-  firstName: z.string().min(1, 'Required'),
-  lastName: z.string().min(1, 'Required'),
-  address: z.string().min(1, 'Required'),
-  city: z.string().min(1, 'Required'),
-  state: z.string().min(1, 'Required'),
-  zipCode: z.string().min(1, 'Required'),
-  cardNumber: z.string().min(16, 'Please enter a valid card number'),
-  expiry: z.string().min(5, 'Please enter a valid expiry date'),
-  cvc: z.string().min(3, 'Please enter a valid CVC'),
-})
-
-type CheckoutFormData = z.infer<typeof checkoutSchema>
-
 export default function CheckoutPage() {
+  const { t } = useTranslation()
   const items = useCartStore((s) => s.items)
   const getTotal = useCartStore((s) => s.getTotal)
   const clearCart = useCartStore((s) => s.clearCart)
@@ -35,6 +22,21 @@ export default function CheckoutPage() {
   const total = getTotal()
   const shipping = total > 100 ? 0 : 9.99
   const tax = total * 0.08
+
+  const checkoutSchema = z.object({
+    email: z.string().email(t('auth.email')),
+    firstName: z.string().min(1, t('auth.firstName')),
+    lastName: z.string().min(1, t('auth.lastName')),
+    address: z.string().min(1, t('checkout.address')),
+    city: z.string().min(1, t('checkout.city')),
+    state: z.string().min(1, t('checkout.state')),
+    zipCode: z.string().min(1, t('checkout.zipCode')),
+    cardNumber: z.string().min(16, t('checkout.cardNumber')),
+    expiry: z.string().min(5, t('checkout.expiry')),
+    cvc: z.string().min(3, t('checkout.cvc')),
+  })
+
+  type CheckoutFormData = z.infer<typeof checkoutSchema>
 
   const {
     register,
@@ -50,7 +52,6 @@ export default function CheckoutPage() {
   })
 
   const onSubmit = async (_data: CheckoutFormData) => {
-    // Simulate API call
     await new Promise((r) => setTimeout(r, 1500))
     clearCart()
     setOrderPlaced(true)
@@ -64,12 +65,12 @@ export default function CheckoutPage() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-dark">Order Placed!</h1>
+        <h1 className="text-2xl font-bold text-dark">{t('checkout.orderPlaced')}</h1>
         <p className="mt-2 text-text-muted">
-          Thank you for your purchase. We&apos;ll send you a confirmation email shortly.
+          {t('checkout.orderPlacedMessage')}
         </p>
         <Link to="/products">
-          <Button className="mt-6">Continue Shopping</Button>
+          <Button className="mt-6">{t('checkout.continueShopping')}</Button>
         </Link>
       </div>
     )
@@ -82,9 +83,9 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-md px-4 py-32 text-center">
-        <h2 className="text-xl font-semibold text-dark">Your cart is empty</h2>
+        <h2 className="text-xl font-semibold text-dark">{t('cart.empty')}</h2>
         <Link to="/products">
-          <Button className="mt-4">Start Shopping</Button>
+          <Button className="mt-4">{t('cart.continueShopping')}</Button>
         </Link>
       </div>
     )
@@ -92,7 +93,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-      <h1 className="mb-8 text-2xl font-bold text-dark">Checkout</h1>
+      <h1 className="mb-8 text-2xl font-bold text-dark">{t('checkout.title')}</h1>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="grid gap-8 lg:grid-cols-[1fr_400px]"
@@ -100,9 +101,9 @@ export default function CheckoutPage() {
         <div className="space-y-8">
           {/* Contact */}
           <section>
-            <h2 className="mb-4 text-lg font-semibold text-dark">Contact</h2>
+            <h2 className="mb-4 text-lg font-semibold text-dark">{t('checkout.contact')}</h2>
             <Input
-              label="Email"
+              label={t('auth.email')}
               type="email"
               error={errors.email?.message}
               {...register('email')}
@@ -112,39 +113,39 @@ export default function CheckoutPage() {
           {/* Shipping */}
           <section>
             <h2 className="mb-4 text-lg font-semibold text-dark">
-              Shipping Address
+              {t('checkout.shippingAddress')}
             </h2>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <Input
-                  label="First Name"
+                  label={t('auth.firstName')}
                   error={errors.firstName?.message}
                   {...register('firstName')}
                 />
                 <Input
-                  label="Last Name"
+                  label={t('auth.lastName')}
                   error={errors.lastName?.message}
                   {...register('lastName')}
                 />
               </div>
               <Input
-                label="Address"
+                label={t('checkout.address')}
                 error={errors.address?.message}
                 {...register('address')}
               />
               <div className="grid grid-cols-3 gap-3">
                 <Input
-                  label="City"
+                  label={t('checkout.city')}
                   error={errors.city?.message}
                   {...register('city')}
                 />
                 <Input
-                  label="State"
+                  label={t('checkout.state')}
                   error={errors.state?.message}
                   {...register('state')}
                 />
                 <Input
-                  label="Zip Code"
+                  label={t('checkout.zipCode')}
                   error={errors.zipCode?.message}
                   {...register('zipCode')}
                 />
@@ -154,24 +155,24 @@ export default function CheckoutPage() {
 
           {/* Payment */}
           <section>
-            <h2 className="mb-4 text-lg font-semibold text-dark">Payment</h2>
+            <h2 className="mb-4 text-lg font-semibold text-dark">{t('checkout.payment')}</h2>
             <div className="space-y-4">
               <Input
-                label="Card Number"
-                placeholder="1234 5678 9012 3456"
+                label={t('checkout.cardNumber')}
+                placeholder={t('checkout.cardNumberPlaceholder')}
                 error={errors.cardNumber?.message}
                 {...register('cardNumber')}
               />
               <div className="grid grid-cols-2 gap-3">
                 <Input
-                  label="Expiry"
-                  placeholder="MM/YY"
+                  label={t('checkout.expiry')}
+                  placeholder={t('checkout.expiryPlaceholder')}
                   error={errors.expiry?.message}
                   {...register('expiry')}
                 />
                 <Input
-                  label="CVC"
-                  placeholder="123"
+                  label={t('checkout.cvc')}
+                  placeholder={t('checkout.cvcPlaceholder')}
                   error={errors.cvc?.message}
                   {...register('cvc')}
                 />
@@ -180,14 +181,14 @@ export default function CheckoutPage() {
           </section>
 
           <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>
-            Place Order - ${(total + shipping + tax).toFixed(2)}
+            {t('checkout.placeOrder', { total: (total + shipping + tax).toFixed(2) })}
           </Button>
         </div>
 
         {/* Order Summary */}
         <div className="h-fit rounded-xl border border-border bg-white p-6">
           <h2 className="mb-4 text-lg font-semibold text-dark">
-            Order Summary
+            {t('checkout.orderSummary')}
           </h2>
           <div className="space-y-3">
             {items.map((item) => (
@@ -203,7 +204,7 @@ export default function CheckoutPage() {
                   <p className="text-sm font-medium text-text line-clamp-1">
                     {item.product.name}
                   </p>
-                  <p className="text-xs text-text-muted">Qty: {item.quantity}</p>
+                  <p className="text-xs text-text-muted">{t('checkout.qty', { count: item.quantity })}</p>
                 </div>
                 <span className="text-sm font-medium text-dark">
                   ${(item.product.price * item.quantity).toFixed(2)}
@@ -214,20 +215,20 @@ export default function CheckoutPage() {
           <hr className="my-4 border-border" />
           <div className="space-y-2 text-sm">
             <div className="flex justify-between text-text-muted">
-              <span>Subtotal</span>
+              <span>{t('checkout.subtotal')}</span>
               <span>${total.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-text-muted">
-              <span>Shipping</span>
-              <span>{shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</span>
+              <span>{t('checkout.shipping')}</span>
+              <span>{shipping === 0 ? t('checkout.free') : `$${shipping.toFixed(2)}`}</span>
             </div>
             <div className="flex justify-between text-text-muted">
-              <span>Tax</span>
+              <span>{t('checkout.tax')}</span>
               <span>${tax.toFixed(2)}</span>
             </div>
             <hr className="border-border" />
             <div className="flex justify-between font-semibold text-dark">
-              <span>Total</span>
+              <span>{t('checkout.total')}</span>
               <span>${(total + shipping + tax).toFixed(2)}</span>
             </div>
           </div>

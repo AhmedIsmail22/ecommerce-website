@@ -2,14 +2,16 @@ import { useParams } from 'react-router-dom'
 import { useProduct } from '@/hooks/useProduct'
 import { useCartStore } from '@/stores/cartStore'
 import { useWishlistStore } from '@/stores/wishlistStore'
+import { useTranslation } from 'react-i18next'
 import Button from '@/components/ui/Button'
 import Spinner from '@/components/ui/Spinner'
 import Badge from '@/components/ui/Badge'
 import { useState } from 'react'
 
 export default function ProductDetailPage() {
-  const { slug } = useParams<{ slug: string }>()
-  const { data: product, isLoading, error } = useProduct(slug || '')
+  const { t } = useTranslation()
+  const { id } = useParams<{ id: string }>()
+  const { data: product, isLoading, error } = useProduct(id || '')
   const addItem = useCartStore((s) => s.addItem)
   const toggleItem = useWishlistStore((s) => s.toggleItem)
   const isInWishlist = useWishlistStore((s) => s.isInWishlist)
@@ -20,20 +22,24 @@ export default function ProductDetailPage() {
   if (error || !product) {
     return (
       <div className="py-32 text-center">
-        <p className="text-text-muted">Product not found.</p>
+        <p className="text-text-muted">{t('product.notFound')}</p>
       </div>
     )
   }
 
   const wishlisted = isInWishlist(product.id)
   const hasDiscount =
-    product.compareAtPrice && product.compareAtPrice > product.price
+    product.compareAtPrice && product.compareAtPrice > product.base_price
   const discountPercent = hasDiscount
     ? Math.round(
         ((product.compareAtPrice! - product.price) / product.compareAtPrice!) *
           100
       )
     : 0
+
+  const productImages = product.images || []
+
+  console.log('Product Images:', product) // Debugging line to check the images array
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -42,14 +48,16 @@ export default function ProductDetailPage() {
         <div>
           <div className="aspect-square overflow-hidden rounded-xl border border-border bg-light">
             <img
-              src={product.images[selectedImage] || '/placeholder.jpg'}
+              src={productImages[selectedImage] || '/placeholder.jpg'}
               alt={product.name}
               className="h-full w-full object-cover"
             />
           </div>
-          {product.images.length > 1 && (
+          
+          {/* تأمين شرط الطول الـ length لتفادي أي خطأ */}
+          {productImages.length > 1 && (
             <div className="mt-4 grid grid-cols-4 gap-2">
-              {product.images.map((img, i) => (
+              {productImages.map((img, i) => (
                 <button
                   key={i}
                   onClick={() => setSelectedImage(i)}
@@ -79,7 +87,7 @@ export default function ProductDetailPage() {
                 <svg
                   key={i}
                   className={`h-4 w-4 ${
-                    i < Math.round(product.rating)
+                    i < Math.round(product.rating || 0) // تأمين في حال عدم وجود تقييم
                       ? 'text-primary'
                       : 'text-border'
                   }`}
@@ -90,19 +98,19 @@ export default function ProductDetailPage() {
                 </svg>
               ))}
               <span className="ml-1 text-sm text-text-muted">
-                ({product.reviewCount} reviews)
+                {t('product.reviews', { count: product.reviewCount || 0 })}
               </span>
             </div>
           </div>
 
           <div className="mt-4 flex items-baseline gap-3">
             <span className="text-3xl font-bold text-dark">
-              ${product.price.toFixed(2)}
+              ج.م{product?.base_price ?? "0.00"}
             </span>
             {hasDiscount && (
               <>
                 <span className="text-lg text-text-muted line-through">
-                  ${product.compareAtPrice!.toFixed(2)}
+                  ج.م{product?.compareAtPrice ?? "0.00"}
                 </span>
                 <Badge variant="danger">-{discountPercent}%</Badge>
               </>
@@ -114,10 +122,10 @@ export default function ProductDetailPage() {
           </p>
 
           <div className="mt-6">
-            {product.stock > 0 ? (
-              <Badge variant="success">In Stock ({product.stock} available)</Badge>
+            {(product.stock || 0) > 0 ? (
+              <Badge variant="success">{t('product.inStock', { count: product.stock })}</Badge>
             ) : (
-              <Badge variant="danger">Out of Stock</Badge>
+              <Badge variant="danger">{t('product.outOfStock')}</Badge>
             )}
           </div>
 
@@ -134,7 +142,7 @@ export default function ProductDetailPage() {
               </span>
               <button
                 onClick={() =>
-                  setQuantity(Math.min(product.stock, quantity + 1))
+                  setQuantity(Math.min(product.stock || 1, quantity + 1))
                 }
                 className="px-3 py-2.5 text-text-muted hover:text-text"
               >
@@ -147,10 +155,10 @@ export default function ProductDetailPage() {
             <Button
               size="lg"
               className="flex-1"
-              disabled={product.stock === 0}
+              disabled={!product.stock || product.stock === 0}
               onClick={() => addItem(product, quantity)}
             >
-              Add to Cart
+              {t('product.addToCart')}
             </Button>
             <Button
               variant="outline"
@@ -170,7 +178,7 @@ export default function ProductDetailPage() {
             </Button>
           </div>
 
-          {product.tags.length > 0 && (
+          {product.tags?.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-2">
               {product.tags.map((tag) => (
                 <span

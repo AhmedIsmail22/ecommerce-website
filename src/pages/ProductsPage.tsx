@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useProducts } from '@/hooks/useProducts'
 import { useCategories } from '@/hooks/useCategories'
 import ProductGrid from '@/components/products/ProductGrid'
@@ -22,6 +23,7 @@ function readFilters(searchParams: URLSearchParams): Filters {
 }
 
 export default function ProductsPage() {
+  const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [filters, setFilters] = useState<Filters>(() => readFilters(searchParams))
 
@@ -50,15 +52,15 @@ export default function ProductsPage() {
         <h1 className="text-2xl font-bold text-dark">
           {filters.category
             ? categories?.find((c) => c.slug === filters.category)?.name ||
-              'Products'
-            : 'All Products'}
+              t('products.allProducts')
+            : t('products.allProducts')}
         </h1>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
         {/* Sidebar Categories */}
         <aside className="hidden lg:block">
-          <h3 className="mb-3 text-sm font-semibold text-dark">Categories</h3>
+          <h3 className="mb-3 text-sm font-semibold text-dark">{t('products.categories')}</h3>
           <ul className="space-y-1">
             <li>
               <button
@@ -69,10 +71,10 @@ export default function ProductsPage() {
                     : 'text-text-muted hover:bg-light hover:text-text'
                 }`}
               >
-                All
+                {t('products.all')}
               </button>
             </li>
-            {categories?.map((cat) => (
+            {/* {categories?.map((cat) => (
               <li key={cat.id}>
                 <button
                   onClick={() => handleFilterChange({ ...filters, category: cat.slug, page: 1 })}
@@ -85,7 +87,7 @@ export default function ProductsPage() {
                   {cat.name}
                 </button>
               </li>
-            ))}
+            ))} */}
           </ul>
         </aside>
 

@@ -1,15 +1,30 @@
 import axios from 'axios'
 import { useAuthStore } from '@/stores/authStore'
 
+function getStoredToken(): string | null {
+  const state = useAuthStore.getState().token
+  if (state) return state
+
+  try {
+    const raw = localStorage.getItem('auth-storage')
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    return parsed?.state?.token ?? null
+  } catch {
+    return null
+  }
+}
+
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
+    'Authorization': `Bearer ${getStoredToken()}`,
   },
 })
 
 api.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token
+  const token = getStoredToken()
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
@@ -21,6 +36,7 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       useAuthStore.getState().logout()
+      localStorage.removeItem('auth-storage')
       window.location.href = '/login'
     }
     return Promise.reject(error)

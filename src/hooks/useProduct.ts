@@ -7,7 +7,7 @@ export function useProduct(idOrSlug: string) {
     queryKey: ['product', idOrSlug],
     queryFn: async () => {
       const { data } = await api.get<Product>(`/products/${idOrSlug}`)
-      return data
+      return data.data
     },
     enabled: !!idOrSlug,
   })

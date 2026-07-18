@@ -1,4 +1,5 @@
 import { useCartStore } from '@/stores/cartStore'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 export default function CartItem({
@@ -6,6 +7,7 @@ export default function CartItem({
 }: {
   productId: string
 }) {
+  const { t } = useTranslation()
   const item = useCartStore((s) => s.items.find((i) => i.product.id === productId))
   const updateQuantity = useCartStore((s) => s.updateQuantity)
   const removeItem = useCartStore((s) => s.removeItem)
@@ -39,7 +41,7 @@ export default function CartItem({
           <button
             onClick={() => removeItem(productId)}
             className="text-text-muted hover:text-red-500"
-            aria-label="Remove item"
+            aria-label={t('cart.removeItem')}
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />

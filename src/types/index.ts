@@ -3,7 +3,7 @@ export interface Product {
   name: string
   slug: string
   description: string
-  price: number
+  base_price: number
   compareAtPrice?: number
   images: string[]
   category: Category

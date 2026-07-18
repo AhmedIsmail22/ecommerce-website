@@ -25,17 +25,92 @@
     "noAccount": "ليس لديك حساب؟",
     "hasAccount": "لديك حساب بالفعل؟",
     "signUp": "إنشاء حساب",
-    "signIn": "تسجيل الدخول",
     "loginButton": "تسجيل الدخول",
-    "registerButton": "إنشاء حساب"
+    "registerButton": "إنشاء حساب",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "أدخل كلمة المرور",
+    "firstNamePlaceholder": "محمد",
+    "lastNamePlaceholder": "علي",
+    "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور",
+    "passwordMinPlaceholder": "6 أحرف على الأقل"
   },
   "cart": {
     "title": "سلة التسوق",
     "empty": "سلة التسوق فارغة",
+    "emptySubtitle": "يبدو أنك لم تضف أي شيء بعد.",
     "subtotal": "المجموع الفرعي",
     "checkout": "إتمام الشراء",
     "remove": "إزالة",
-    "continueShopping": "متابعة التسوق"
+    "removeItem": "إزالة العنصر",
+    "continueShopping": "ابدأ التسوق",
+    "clearCart": "إفراغ السلة",
+    "freeShippingPrompt": "أضف ${{amount}} أخرى للشحن المجاني!"
+  },
+  "wishlist": {
+    "title": "المفضلة",
+    "empty": "المفضلة فارغة",
+    "emptySubtitle": "احفظ العناصر التي تحبها لوقت لاحق.",
+    "discoverProducts": "اكتشف المنتجات"
+  },
+  "checkout": {
+    "title": "إتمام الشراء",
+    "contact": "معلومات الاتصال",
+    "shippingAddress": "عنوان الشحن",
+    "payment": "الدفع",
+    "cardNumber": "رقم البطاقة",
+    "cardNumberPlaceholder": "1234 5678 9012 3456",
+    "expiry": "تاريخ الانتهاء",
+    "expiryPlaceholder": "شهر/سنة",
+    "cvc": "رمز الأمان",
+    "cvcPlaceholder": "123",
+    "address": "العنوان",
+    "city": "المدينة",
+    "state": "المنطقة",
+    "zipCode": "الرمز البريدي",
+    "orderSummary": "ملخص الطلب",
+    "placeOrder": "تأكيد الطلب - ${{total}}",
+    "orderPlaced": "تم الطلب!",
+    "orderPlacedMessage": "شكراً لك على الشراء. سنرسل لك بريداً إلكترونياً للتأكيد قريباً.",
+    "continueShopping": "متابعة التسوق",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "free": "مجاني",
+    "tax": "الضريبة",
+    "total": "الإجمالي",
+    "qty": "الكمية: {{count}}"
+  },
+  "home": {
+    "heroTitle1": "اكتشف",
+    "heroTitle2": "أسلوبك المثالي",
+    "heroDescription": "مجموعات منتقاة من المنتجات المميزة المصممة لنمط الحياة العصري. الجودة تلتقي بالأناقة.",
+    "shopNow": "تسوق الآن",
+    "newArrivals": "وصل حديثاً",
+    "shopByCategory": "تسوق حسب الفئة",
+    "productsCount": "{{count}} منتجات",
+    "viewAll": "عرض الكل",
+    "freeShipping": "شحن مجاني للطلبات فوق 100$",
+    "freeShippingSub": "مع إرجاع سهل ودعم على مدار الساعة"
+  },
+  "products": {
+    "allProducts": "جميع المنتجات",
+    "categories": "الفئات",
+    "all": "الكل",
+    "noProducts": "لم يتم العثور على منتجات.",
+    "sortBy": "ترتيب حسب",
+    "sortNewest": "الأحدث",
+    "sortPriceLow": "السعر: من الأقل إلى الأعلى",
+    "sortPriceHigh": "السعر: من الأعلى إلى الأقل",
+    "sortTopRated": "الأعلى تقييماً",
+    "searchPlaceholder": "البحث عن المنتجات...",
+    "minPricePlaceholder": "الحد الأدنى للسعر",
+    "maxPricePlaceholder": "الحد الأقصى للسعر"
+  },
+  "product": {
+    "reviews": "({{count}} تقييمات)",
+    "inStock": "متوفر ({{count}} متاح)",
+    "outOfStock": "غير متوفر",
+    "addToCart": "أضف إلى السلة",
+    "notFound": "المنتج غير موجود."
   },
   "common": {
     "loading": "جاري التحميل...",
@@ -46,6 +121,22 @@
     "delete": "حذف",
     "edit": "تعديل",
     "search": "بحث",
-    "noResults": "لم يتم العثور على نتائج"
+    "noResults": "لم يتم العثور على نتائج",
+    "backToHome": "العودة للرئيسية",
+    "pageNotFound": "الصفحة التي تبحث عنها غير موجودة."
+  },
+  "footer": {
+    "shop": "تسوق",
+    "allProducts": "جميع المنتجات",
+    "sale": "التخفيضات",
+    "account": "الحساب",
+    "register": "إنشاء حساب",
+    "help": "المساعدة",
+    "faq": "الأسئلة الشائعة",
+    "shipping": "الشحن",
+    "returns": "الإرجاع",
+    "contactUs": "اتصل بنا",
+    "followUs": "تابعنا",
+    "copyright": "© {{year}} Luxe. جميع الحقوق محفوظة."
   }
 }

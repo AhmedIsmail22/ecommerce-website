@@ -1,4 +1,5 @@
 import type { ProductFilters as Filters } from '@/types'
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 
 interface ProductFiltersProps {
@@ -6,17 +7,11 @@ interface ProductFiltersProps {
   onFilterChange: (filters: Filters) => void
 }
 
-const SORT_OPTIONS = [
-  { value: 'newest', label: 'Newest' },
-  { value: 'price-asc', label: 'Price: Low to High' },
-  { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'rating', label: 'Top Rated' },
-] as const
-
 export default function ProductFilters({
   filters,
   onFilterChange,
 }: ProductFiltersProps) {
+  const { t } = useTranslation()
   const [search, setSearch] = useState(filters.search || '')
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -29,7 +24,7 @@ export default function ProductFilters({
       <form onSubmit={handleSearchSubmit} className="flex gap-2">
         <input
           type="text"
-          placeholder="Search products..."
+          placeholder={t('products.searchPlaceholder')}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="flex-1 rounded-lg border border-border bg-white px-4 py-2.5 text-sm text-text placeholder-text-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
@@ -38,7 +33,7 @@ export default function ProductFilters({
           type="submit"
           className="rounded-lg bg-dark px-4 py-2.5 text-sm font-medium text-white hover:bg-dark/80"
         >
-          Search
+          {t('common.search')}
         </button>
       </form>
 
@@ -54,17 +49,16 @@ export default function ProductFilters({
           }
           className="rounded-lg border border-border bg-white px-3 py-2 text-sm text-text focus:border-primary focus:outline-none"
         >
-          <option value="">Sort by</option>
-          {SORT_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
+          <option value="">{t('products.sortBy')}</option>
+          <option value="newest">{t('products.sortNewest')}</option>
+          <option value="price-asc">{t('products.sortPriceLow')}</option>
+          <option value="price-desc">{t('products.sortPriceHigh')}</option>
+          <option value="rating">{t('products.sortTopRated')}</option>
         </select>
 
         <input
           type="number"
-          placeholder="Min price"
+          placeholder={t('products.minPricePlaceholder')}
           value={filters.minPrice || ''}
           onChange={(e) =>
             onFilterChange({
@@ -78,7 +72,7 @@ export default function ProductFilters({
         <span className="text-text-muted">-</span>
         <input
           type="number"
-          placeholder="Max price"
+          placeholder={t('products.maxPricePlaceholder')}
           value={filters.maxPrice || ''}
           onChange={(e) =>
             onFilterChange({
